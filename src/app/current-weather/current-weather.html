@@ -1,0 +1,46 @@
+<section
+  aria-label="Current weather"
+  [class.refreshing]="loading()"
+  [class.night]="!current().isDay"
+>
+  <img
+    [src]="current().isDay ? 'coast.png' : 'night.png'"
+    alt=""
+    class="coast"
+    fetchpriority="high"
+  />
+  <div class="location">
+    <h1 [class.long]="location().length > 27"><app-icon name="pin" />{{ location() }}</h1>
+    <p class="date">{{ date() }} <span>•</span> {{ time() }}</p>
+  </div>
+  @let now = current();
+  <div class="conditions">
+    <div class="temperature">
+      {{ degrees(now.temperature, unit()) }}<span class="sr-only">{{ unit() }}</span>
+    </div>
+    <div class="sky">
+      <app-icon [name]="condition().icon" />
+      <div>
+        <p>{{ condition().text }}</p>
+        <span>Feels like {{ degrees(now.feelsLike, unit()) }}</span>
+      </div>
+    </div>
+  </div>
+  <dl>
+    <div>
+      <app-icon name="wind" />
+      <dt>Wind speed</dt>
+      <dd>{{ speed(now.wind, unit()) }}</dd>
+    </div>
+    <div title="Open-Meteo includes rain, snow and other precipitation in this probability.">
+      <app-icon name="umbrella" />
+      <dt>Chance of rain</dt>
+      <dd>{{ chance(now.rain) }}</dd>
+    </div>
+    <div>
+      <app-icon name="humidity" />
+      <dt>Humidity</dt>
+      <dd>{{ now.humidity }}%</dd>
+    </div>
+  </dl>
+</section>

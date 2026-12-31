@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24">
+    <path d="M20 10c0 5.2-6 10.1-7.5 11.3a.8.8 0 0 1-1 0C10 20.1 4 15.2 4 10a8 8 0 1 1 16 0Z"/>
+    <circle cx="12" cy="10" r="2.8"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/>
+  </symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="7.6"/><path d="M12 1.5v3M22.5 12h-3M12 22.5v-3M1.5 12h3"/>
+    <circle cx="12" cy="12" r="3" stroke="none" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24">
+    <path d="M20.5 10A8.55 8.55 0 0 0 5.7 6.4L3.2 9M3.2 3.8V9h5.2M3.5 14a8.55 8.55 0 0 0 14.8 3.6l2.5-2.6m0 5.2V15h-5.2"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.3"/><path d="M12 6.6V12l3.6 2.3"/>
+  </symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m6-6-6 6-6-6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24">
+    <path d="M2 8h9a3 3 0 1 0-3-3M1 12h18a3 3 0 1 0-2.9-3.8M4 16h9a3 3 0 1 1-2.9 3.8"/>
+  </symbol>
+  <symbol id="i-umbrella" viewBox="0 0 24 24">
+    <path d="M2 12a10 10 0 1 1 20 0c-1.6-1.6-3.3-1.6-5 0-1.6-1.6-3.3-1.6-5 0-1.6-1.6-3.3-1.6-5 0-1.6-1.6-3.3-1.6-5 0ZM12 12v7.5a2.6 2.6 0 0 0 5.2 0M12 2V1"/>
+  </symbol>
+  <symbol id="i-humidity" viewBox="0 0 24 24">
+    <path d="M19.2 14.6a7.2 7.2 0 1 1-14.4 0C4.8 9.8 12 2 12 2s7.2 7.8 7.2 12.6Z"/>
+    <path d="M8.2 14.6c.1 1.6 1.2 3.1 2.8 3.5"/>
+  </symbol>
+  <symbol id="i-drop" viewBox="0 0 16 20" fill="#509cee" stroke="none">
+    <path d="M14.4 12.8a6.4 6.4 0 1 1-12.8 0C1.6 9.2 8 .8 8 .8s6.4 8.4 6.4 12Z"/>
+  </symbol>
+
+  <defs>
+    <linearGradient id="sunlight" x2="0.35" y2="1">
+      <stop stop-color="#ffda50"/><stop offset="1" stop-color="#ff9f0b"/>
+    </linearGradient>
+    <linearGradient id="cloud" x2="0.22" y2="1">
+      <stop stop-color="#f8fcff"/><stop offset=".48" stop-color="#e1efff"/><stop offset="1" stop-color="#a0c4ef"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0.3" y2="1">
+      <stop stop-color="#b2cdeb"/><stop offset="1" stop-color="#668dc2"/>
+    </linearGradient>
+    <path id="puff" d="M16 53a12.3 12.3 0 1 1 1.6-24.5 16.7 16.7 0 0 1 32.8 3.6A10.5 10.5 0 0 1 50 53Z" />
+    <g id="sunshape">
+      <g fill="none" stroke="#ffaf0d" stroke-width="4" stroke-linecap="round">
+        <path d="M32 3v6m0 46v6M3 32h6m46 0h6M11.5 11.5l4.3 4.3m32.4 32.4 4.3 4.3M11.5 52.5l4.3-4.3m32.4-32.4 4.3-4.3"/>
+      </g>
+      <circle cx="32" cy="32" r="17.5" fill="url(#sunlight)"/>
+    </g>
+    <g id="moonshape">
+      <path d="M49 45A26 26 0 0 1 24 8a25 25 0 1 0 30 36Z" fill="url(#sunlight)"/>
+      <path d="m44 4 2.4 7.5L54 14l-7.6 2.5L44 24l-2.5-7.5L34 14l7.5-2.5ZM55 25l1.5 4.5L61 31l-4.5 1.5L55 37l-1.5-4.5L49 31l4.5-1.5Z" fill="#789edc"/>
+    </g>
+    <g id="wetcloud">
+      <use href="#puff" fill="url(#shade)" transform="translate(0 -11)"/>
+      <use href="#puff" fill="url(#cloud)" transform="translate(1 5) scale(.74)"/>
+    </g>
+  </defs>
+  <symbol id="i-sun" viewBox="0 0 64 64" stroke="none"><use href="#sunshape"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 64 64" stroke="none"><use href="#moonshape"/></symbol>
+  <symbol id="i-partly" viewBox="0 0 64 64" stroke="none">
+    <use href="#sunshape" transform="translate(14 0) scale(.77)"/>
+    <use href="#puff" fill="url(#cloud)" transform="translate(0 10) scale(.89)"/>
+  </symbol>
+  <symbol id="i-partly-night" viewBox="0 0 64 64" stroke="none">
+    <use href="#moonshape" transform="translate(15 -2) scale(.82)"/>
+    <use href="#puff" fill="url(#cloud)" transform="translate(0 10) scale(.89)"/>
+  </symbol>
+  <symbol id="i-cloudy" viewBox="0 0 64 64" stroke="none">
+    <use href="#puff" fill="url(#shade)" transform="translate(12 0) scale(.84)"/>
+    <use href="#puff" fill="url(#cloud)" transform="translate(0 10) scale(.86)"/>
+  </symbol>
+  <symbol id="i-fog" viewBox="0 0 64 64" stroke="none">
+    <use href="#puff" fill="url(#cloud)" transform="translate(0 -11)"/>
+    <path d="M4 49h47m-37 8h45" stroke="#8eb2dc" stroke-width="4"/>
+  </symbol>
+  <symbol id="i-drizzle" viewBox="0 0 64 64" stroke="none">
+    <use href="#wetcloud"/><path d="m20 51-2 5m15-5-2 5m15-5-2 5" stroke="#409bfb" stroke-width="4.5"/>
+  </symbol>
+  <symbol id="i-rain" viewBox="0 0 64 64" stroke="none">
+    <use href="#wetcloud"/><path d="m20 50-3 7m17-7-4 11m18-11-3 7" stroke="#2b8efa" stroke-width="4.5"/>
+  </symbol>
+  <symbol id="i-snow" viewBox="0 0 64 64" stroke="none">
+    <use href="#wetcloud"/><g fill="#4a93f5"><circle cx="17" cy="53" r="3.6"/><circle cx="32" cy="59" r="3.6"/><circle cx="47" cy="53" r="3.6"/></g>
+  </symbol>
+  <symbol id="i-storm" viewBox="0 0 64 64" stroke="none">
+    <use href="#wetcloud"/><path d="M33 33h12L34 46h8L24 64l4-14h-8Z" fill="url(#sunlight)"/>
+  </symbol>
+  <symbol id="i-unknown" viewBox="0 0 64 64"><path d="M20 32h24" stroke-width="5"/></symbol>
+</svg>

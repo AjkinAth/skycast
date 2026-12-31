@@ -1,0 +1,356 @@
+:host {
+  display: block;
+}
+section {
+  min-height: var(--hero-height);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: clamp(32px, 3.2vw, 42px) clamp(32px, 3.8vw, 50px) clamp(35px, 3.35vw, 45px);
+  background: #d3efff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: #0c2b50;
+}
+.coast,
+section::before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -2;
+  object-fit: cover;
+  object-position: 64% center;
+}
+section::before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(90deg, #d6f0ff57 0%, #d8f1ff57 39%, transparent 59%);
+}
+.night {
+  background: #020d2b;
+  color: #fff;
+}
+.night::before {
+  background: linear-gradient(90deg, #122e5b55, #02123250 44%, transparent 62%);
+}
+.night .date,
+.night .sky span,
+.night dt {
+  color: #d3e6ff;
+}
+.night dl app-icon {
+  color: #8cc6ff;
+}
+.night dl div + div {
+  border-color: #b4d7ff44;
+}
+.refreshing::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(90deg, transparent, white, transparent);
+  width: 48%;
+  height: 4px;
+  bottom: 0;
+  animation: progress 1.4s ease-in-out infinite;
+}
+@keyframes progress {
+  from {
+    left: -48%;
+  }
+  to {
+    left: 100%;
+  }
+}
+.location,
+.conditions,
+dl {
+  animation: appear 0.5s ease-out both;
+}
+.location {
+  max-width: 62%;
+}
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(26px, 2.45vw, 32px);
+  font-weight: 720;
+  line-height: 1.22;
+  letter-spacing: -0.95px;
+  overflow-wrap: anywhere;
+}
+h1.long {
+  font-size: 24px;
+}
+h1 app-icon {
+  font-size: 0.93em;
+  margin-left: -3px;
+}
+.date {
+  margin-top: 9px;
+  color: #365676;
+  font-weight: 500;
+  font-size: 16px;
+}
+.date span {
+  margin: 0 6px;
+  font-size: 13px;
+}
+.conditions,
+.sky {
+  display: flex;
+  align-items: center;
+}
+.conditions {
+  gap: clamp(16px, 2.5vw, 34px);
+  margin-left: -0.4vw;
+  animation-delay: 0.06s;
+}
+.temperature {
+  font-size: clamp(88px, 8.6vw, 115px);
+  font-weight: 590;
+  line-height: 1.05;
+  letter-spacing: -0.073em;
+}
+.sky {
+  gap: 14px;
+}
+.sky app-icon {
+  font-size: clamp(60px, 5.85vw, 78px);
+  filter: drop-shadow(0 3px 4px rgb(52 101 163 / 13%));
+}
+.sky p {
+  font-size: clamp(21px, 1.95vw, 26px);
+  font-weight: 680;
+  letter-spacing: -0.65px;
+  line-height: 1.25;
+}
+.sky span {
+  display: block;
+  margin-top: 5px;
+  font-size: 16px;
+  color: #354f6d;
+  font-weight: 500;
+}
+dl {
+  display: flex;
+  align-items: center;
+  --space: clamp(20px, 2.15vw, 30px);
+  animation-delay: 0.12s;
+}
+dl div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  gap: 3px 12px;
+}
+dl div + div {
+  padding-left: var(--space);
+  margin-left: var(--space);
+  border-left: 1px solid #3376ac45;
+}
+dl app-icon {
+  grid-row: span 2;
+  font-size: 29px;
+  color: #156bc3;
+}
+dt {
+  color: #365776;
+  font-weight: 520;
+  font-size: 14px;
+  line-height: 1.4;
+}
+dd {
+  font-weight: 680;
+  font-size: 21px;
+  letter-spacing: -0.55px;
+  line-height: 1.25;
+}
+
+@media (min-width: 681px) and (max-width: 1040px) {
+  section::before {
+    background: linear-gradient(90deg, #d1eeffd9 5%, #cdeeffc9 49%, transparent 76%);
+  }
+  .night::before {
+    background: linear-gradient(90deg, #122e5b55, #0212329c 56%, transparent 79%);
+  }
+  .coast {
+    object-position: 70% center;
+  }
+  dl {
+    --space: 17px;
+  }
+  dl div {
+    column-gap: 8px;
+  }
+  dl app-icon {
+    font-size: 24px;
+  }
+}
+@media (min-width: 681px) and (max-width: 820px) {
+  section {
+    padding: 26px 28px 30px;
+    min-height: 302px;
+  }
+  .temperature {
+    font-size: 78px;
+  }
+  .sky app-icon {
+    font-size: 51px;
+  }
+  .sky {
+    gap: 8px;
+  }
+  dl {
+    --space: 14px;
+  }
+  dl div {
+    grid-template-columns: 1fr;
+  }
+  dt {
+    font-size: 13px;
+  }
+  dd {
+    font-size: 18px;
+  }
+  dl app-icon {
+    display: none;
+  }
+  .location {
+    max-width: 65%;
+  }
+}
+@media (max-width: 680px) {
+  section {
+    --landscape-height: clamp(149px, 36vw, 214px);
+    background: #c5eaff;
+    min-height: 0;
+    padding: 22px 22px 0;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .location {
+    max-width: 100%;
+  }
+  h1 {
+    font-size: 24px;
+    gap: 7px;
+  }
+  h1.long {
+    font-size: 20px;
+  }
+  .date {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+  .coast {
+    inset: auto 0 85px;
+    object-position: 90% center;
+    height: var(--landscape-height);
+    mask-image: linear-gradient(transparent 6%, black 31%);
+  }
+  section::before {
+    display: none;
+  }
+  .temperature {
+    font-size: clamp(59px, 16vw, 78px);
+  }
+  .conditions {
+    margin: 0 0 calc(var(--landscape-height) - 36px) -3px;
+    gap: 19px;
+  }
+  .sky {
+    gap: 9px;
+  }
+  .sky app-icon {
+    font-size: clamp(41px, 11vw, 57px);
+  }
+  .sky p {
+    font-size: 18px;
+    line-height: 1.1;
+  }
+  .sky span {
+    font-size: 14px;
+  }
+  dl {
+    margin: 0 -22px;
+    background: #e4f4ff;
+    height: 86px;
+    padding: 0 5px;
+  }
+  dl div {
+    flex: 1;
+    grid-template-columns: 1fr;
+    position: relative;
+    text-align: center;
+    gap: 3px;
+  }
+  dl div + div {
+    margin: 0;
+    padding: 0;
+  }
+  dl app-icon {
+    display: none;
+  }
+  .night dl {
+    background: #102748;
+  }
+  dt {
+    font-size: 12.5px;
+  }
+  dd {
+    font-size: 18px;
+  }
+}
+@media (min-width: 971px) and (max-height: 820px) {
+  section {
+    min-height: 316px;
+    padding: 28px 42px 32px;
+    gap: 12px;
+  }
+  .temperature {
+    font-size: 94px;
+  }
+  .sky app-icon {
+    font-size: 65px;
+  }
+  .coast {
+    object-position: center 58%;
+  }
+}
+@media (max-width: 380px) {
+  section {
+    padding: 18px 15px 0;
+  }
+  dl {
+    margin: 0 -15px;
+  }
+  dt {
+    font-size: 12px;
+  }
+  dd {
+    font-size: 16px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .sky p {
+    font-size: 16px;
+  }
+  .sky span,
+  .date {
+    font-size: 13px;
+  }
+  .conditions {
+    gap: 12px;
+  }
+  .sky {
+    gap: 6px;
+  }
+}

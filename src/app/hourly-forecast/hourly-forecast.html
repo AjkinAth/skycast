@@ -1,0 +1,103 @@
+<section aria-labelledby="hourly-title">
+  <div class="top">
+    <h2 id="hourly-title"><app-icon name="clock" />Hourly forecast</h2>
+    <div class="period" role="group" aria-label="Forecast period">
+      <button
+        type="button"
+        [attr.aria-pressed]="period() === 'past'"
+        (click)="selectPeriod('past')"
+      >
+        Past 24h
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="period() === 'future'"
+        (click)="selectPeriod('future')"
+      >
+        Next 24h
+      </button>
+    </div>
+    <div class="arrows">
+      <button type="button" [disabled]="atStart()" aria-label="Earlier hours" (click)="page(-1)">
+        <app-icon name="left" />
+      </button>
+      <button type="button" [disabled]="atEnd()" aria-label="Later hours" (click)="page(1)">
+        <app-icon name="right" />
+      </button>
+    </div>
+  </div>
+
+  <div class="viewport" #viewport (scroll)="updateArrows()">
+    <div class="hours">
+      <svg class="curve" viewBox="0 0 2400 76" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="tint" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#409cff" stop-opacity=".24" />
+            <stop offset="1" stop-color="#409cff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path [attr.d]="curve().area" fill="url(#tint)" />
+        <path
+          [attr.d]="curve().line"
+          fill="none"
+          stroke="#388df2"
+          stroke-width="2.6"
+          vector-effect="non-scaling-stroke"
+        />
+      </svg>
+      @for (hour of hours(); track hour.time; let i = $index) {
+        @let sky = descriptions()[i];
+        <button
+          type="button"
+          class="hour"
+          [class.now]="period() === 'future' && i === 0"
+          [attr.aria-label]="sky.label"
+          aria-haspopup="dialog"
+          (click)="detail.set(hour); info.showModal()"
+        >
+          <span class="time">{{ labels()[i] }}</span>
+          <app-icon [name]="sky.icon" class="weather-icon" />
+          <span class="temp">{{ degrees(hour.temperature, unit()) }}</span>
+          <span class="graph" aria-hidden="true"><i [style.top.px]="curve().heights[i]"></i></span>
+          <span class="chance"><app-icon name="drop" />{{ chance(hour.rain) }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+<dialog
+  #info
+  aria-labelledby="hour-title"
+  (close)="detail.set(null)"
+  (click)="$event.target === info && info.close()"
+>
+  @if (detail(); as hour) {
+    <div class="details">
+      <button type="button" aria-label="Close hourly details" class="close" (click)="info.close()">
+        <app-icon name="close" />
+      </button>
+      <h2 id="hour-title">{{ local(hour, 'detail') }}</h2>
+      <div class="reading">
+        <app-icon [name]="describe(hour).icon" />
+        <div>
+          <strong>{{ degrees(hour.temperature, unit()) }}{{ unit() }}</strong
+          ><br />{{ describe(hour).text }}
+        </div>
+      </div>
+      @if (hour === forecast().future[0]) {
+        <p>
+          <app-icon name="up" />Today's high <b>{{ degrees(forecast().current.high, unit()) }}</b>
+        </p>
+        <p>
+          <app-icon name="down" />Today's low <b>{{ degrees(forecast().current.low, unit()) }}</b>
+        </p>
+      }
+      <p>
+        <app-icon name="wind" />Wind speed <b>{{ speed(hour.wind, unit()) }}</b>
+      </p>
+      <p>
+        <app-icon name="umbrella" />Precipitation chance <b>{{ chance(hour.rain) }}</b>
+      </p>
+    </div>
+  }
+</dialog>

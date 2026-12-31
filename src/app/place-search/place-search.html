@@ -1,0 +1,63 @@
+<form
+  class="pill"
+  role="search"
+  (submit)="submit($event)"
+  (focusout)="onBlur($event)"
+  (keydown.escape)="close()"
+>
+  <button class="search" type="submit" aria-label="Search">
+    <app-icon name="search" />
+  </button>
+  <input
+    #field
+    type="text"
+    name="location"
+    role="combobox"
+    autocomplete="off"
+    spellcheck="false"
+    aria-label="Search for a city or postal code"
+    placeholder="Search for a location"
+    aria-autocomplete="list"
+    aria-controls="places"
+    [attr.aria-expanded]="matches().length > 0"
+    [attr.aria-activedescendant]="active() < 0 ? null : 'place-' + active()"
+    [value]="query()"
+    (input)="edit(field.value)"
+    (focus)="edit(field.value)"
+    (keydown.arrowdown)="move($event, 1)"
+    (keydown.arrowup)="move($event, -1)"
+  />
+  @if (query()) {
+    <button class="clear" type="button" aria-label="Clear search" (click)="field.focus(); edit('')">
+      <app-icon name="close" />
+    </button>
+  }
+  <button
+    class="locate"
+    type="button"
+    title="Use my current location"
+    aria-label="Use my current location"
+    [disabled]="locating()"
+    (click)="edit(''); locate.emit()"
+  >
+    <app-icon [name]="locating() ? 'refresh' : 'locate'" />
+  </button>
+
+  <div class="suggestions" [hidden]="!message() && !matches().length">
+    <p role="status" [hidden]="!message()">{{ message() }}</p>
+    <ul id="places" role="listbox" aria-label="Locations">
+      @for (place of matches(); track $index) {
+        <li
+          [id]="'place-' + $index"
+          role="option"
+          [attr.aria-selected]="$index === active()"
+          (mousedown)="$event.preventDefault()"
+          (click)="choose(place)"
+        >
+          <app-icon name="pin" />
+          <span><b>{{ place.name }}</b>{{ locationSuffix(place) }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</form>

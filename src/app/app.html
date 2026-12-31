@@ -1,0 +1,99 @@
+<app-icon-library />
+<div class="page">
+  <header>
+    <div class="brand"><img src="skycast.svg" alt="" width="47" height="42" />Skycast</div>
+    <app-place-search [locating]="locating()" (selected)="select($event)" (locate)="locate()" />
+    <div class="actions">
+      <div class="units pill" role="group" aria-label="Temperature units">
+        @for (option of units; track option) {
+          <button
+            type="button"
+            [attr.aria-pressed]="option === unit()"
+            (click)="setUnit(option)"
+            [attr.aria-label]="
+              option === 'C' ? 'Celsius and kilometres per hour' : 'Fahrenheit and miles per hour'
+            "
+          >
+            °{{ option }}
+          </button>
+        }
+      </div>
+      <button
+        type="button"
+        class="refresh pill"
+        aria-label="Refresh weather"
+        title="Refresh weather"
+        [disabled]="loading()"
+        (click)="refresh()"
+      >
+        <app-icon name="refresh" /><span>Refresh</span>
+      </button>
+    </div>
+  </header>
+
+  <main [attr.aria-busy]="loading()">
+    <div class="sr-only" role="status" aria-live="polite">
+      @if (loading()) {
+        Loading weather for {{ requested().name }}
+      } @else if (report(); as data) {
+        Weather updated for {{ data.place.name }}
+      }
+    </div>
+
+    @if (error() && report()) {
+      <div role="alert" class="notice">
+        <span>{{ error() }}</span>
+        @if (failedPlace(); as place) {
+          <button type="button" (click)="select(place)">Retry</button>
+        }
+        <button type="button" (click)="dismiss()" aria-label="Dismiss">
+          <app-icon name="close" />
+        </button>
+      </div>
+    }
+
+    @if (report(); as data) {
+      <app-current-weather
+        [place]="data.place"
+        [forecast]="data.forecast"
+        [unit]="unit()"
+        [clock]="clock()"
+        [loading]="loading()"
+      />
+      <app-hourly-forecast [forecast]="data.forecast" [unit]="unit()" />
+      <footer>
+        <span class="status" [class.stale]="failedPlace()">
+          @if (loading()) {
+            Updating…
+          } @else {
+            {{ updated() }}
+          }
+        </span>
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+          Weather data by Open-Meteo <app-icon name="external" />
+        </a>
+      </footer>
+    } @else {
+      <section class="placeholder">
+        @if (loading()) {
+          <div class="skeleton" aria-hidden="true">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        } @else {
+          <div role="alert" class="failure">
+            <h1>Weather unavailable</h1>
+            <p>{{ error() }}</p>
+            <button type="button" class="pill" (click)="refresh()">
+              <app-icon name="refresh" /> Try again
+            </button>
+          </div>
+        }
+      </section>
+      @if (loading()) {
+        <div class="awaiting"></div>
+      }
+    }
+  </main>
+</div>
